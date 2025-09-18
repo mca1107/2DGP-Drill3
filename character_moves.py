@@ -1,7 +1,27 @@
 from pico2d import *
 import math
+def draw_char(x, y):
+    clear_canvas_now()
+    grass.draw_now(400, 30)
+    boy.draw_now(x, y)
+    delay(0.01)
 def move_rectangle():
-    pass
+    move_bottom()
+    move_right()
+    move_top()
+    move_left()
+def move_bottom():
+    for x in range(20, 780, 5):
+        draw_char(x, 90)
+def move_right():
+    for y in range(90, 550, 5):
+        draw_char(780, y)
+def move_top():
+    for x in range(780, 20, -5):
+        draw_char(x, 550)
+def move_left():
+    for y in range(550, 90, -5):
+        draw_char(20, y)
 def move_triangle():
     pass
 def move_circle():
@@ -9,10 +29,7 @@ def move_circle():
     for deg in range(0, 360):
         x = 400 + r * math.cos(math.radians(deg))
         y = 300 + r * math.sin(math.radians(deg))
-        clear_canvas_now()
-        boy.draw_now(x, y)
-        delay(0.01)
-    pass
+        draw_char(x, y)
 open_canvas()
 grass = load_image('grass.png')
 boy = load_image('character.png')
@@ -20,5 +37,4 @@ while True:
     move_rectangle()
     move_triangle()
     move_circle()
-    pass
 close_canvas()
