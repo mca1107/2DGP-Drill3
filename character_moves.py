@@ -27,12 +27,12 @@ def move_triangle():
     move_leftUp()
     move_leftDown()
 def move_leftUp():
-    for i in range(381):
+    for i in range(0,381,2):
         x = 780 - i
         y = 90 + 1.3 * i
         draw_char(x, y)
 def move_leftDown():
-    for i in range(381):
+    for i in range(0,381,2):
         x = 400 - i
         y = 580 - 1.3 * i
         draw_char(x, y)
