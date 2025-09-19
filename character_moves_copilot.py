@@ -1,31 +1,24 @@
 from pico2d import *
 import math
-
 open_canvas(800, 600)
-
 grass = load_image('grass.png')
 boy = load_image('character.png')
-
 MIN_X, MAX_X = 20, 780
 MIN_Y, MAX_Y = 90, 550
-
 RECT_PATH = [(MIN_X, MIN_Y), (MAX_X, MIN_Y), (MAX_X, MAX_Y), (MIN_X, MAX_Y)]
 TRI_PATH = [(400, 100), (MAX_X, MAX_Y), (MIN_X, MAX_Y)]
-CIRCLE_CENTER = (400, 300)  # 중심 좌표
-CIRCLE_RADIUS = 200        # 반지름을 200으로 변경
+CIRCLE_CENTER = (400, 300) # 중심 좌표
+CIRCLE_RADIUS = 200 # 반지름을 200으로 변경
 CIRCLE_START_POS = (MIN_X, MIN_Y)
 CIRCLE_START_ANGLE = math.atan2(CIRCLE_START_POS[1] - CIRCLE_CENTER[1], CIRCLE_START_POS[0] - CIRCLE_CENTER[0])
-
-mode = 0  # 0: 사각, 1: 삼각, 2: 원
+mode = 0 # 0: 사각, 1: 삼각, 2: 원
 rect_idx = 0
 tri_idx = 0
 speed = 3
 circle_speed = 0.02
-
 pos = list(RECT_PATH[0])
-circle_angle = CIRCLE_START_ANGLE  # 원 운동 각도를 시작점에서 시작
-circle_end_angle = CIRCLE_START_ANGLE + 2 * math.pi  # 한 바퀴 끝 각도
-
+circle_angle = CIRCLE_START_ANGLE # 원 운동 각도를 시작점에서 시작
+circle_end_angle = CIRCLE_START_ANGLE + 2 * math.pi # 한 바퀴 끝 각도
 while True:
     clear_canvas()
     grass.draw(400, 30)
@@ -91,5 +84,4 @@ while True:
     boy.draw(int(pos[0]), int(pos[1]))
     update_canvas()
     delay(0.01)
-
 close_canvas()
