@@ -23,7 +23,19 @@ def move_left():
     for y in range(550, 90, -5):
         draw_char(20, y)
 def move_triangle():
-    pass
+    move_bottom()
+    move_leftUp()
+    move_leftDown()
+def move_leftUp():
+    for i in range(381):
+        x = 780 - i
+        y = 90 + 1.3 * i
+        draw_char(x, y)
+def move_leftDown():
+    for i in range(381):
+        x = 400 - i
+        y = 580 - 1.3 * i
+        draw_char(x, y)
 def move_circle():
     r = 200
     for deg in range(0, 360):
